@@ -1,6 +1,6 @@
-# `sentinos-sdk-core` (Python)
+# sentinos-sdk-core (Python)
 
-[![PyPI](https://img.shields.io/pypi/v/sentinos-sdk-core.svg)](https://pypi.org/project/sentinos-sdk-core/)
+[![PyPI](https://img.shields.io/pypi/v/sentinos-sdk-core.svg?cacheSeconds=300)](https://pypi.org/project/sentinos-sdk-core/)
 [![Python](https://img.shields.io/pypi/pyversions/sentinos-sdk-core.svg)](https://pypi.org/project/sentinos-sdk-core/)
 [![CI](https://github.com/SentinosHQ/sentinos-sdk-core-python/actions/workflows/ci.yml/badge.svg)](https://github.com/SentinosHQ/sentinos-sdk-core-python/actions/workflows/ci.yml)
 [![License](https://img.shields.io/pypi/l/sentinos-sdk-core.svg)](LICENSE)

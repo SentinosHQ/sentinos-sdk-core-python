@@ -1,4 +1,4 @@
-# Releasing `sentinos-sdk-core`
+# Releasing sentinos-sdk-core
 
 This package is published to PyPI as `sentinos-sdk-core`.
 
