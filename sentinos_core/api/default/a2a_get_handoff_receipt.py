@@ -7,6 +7,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response
 from ._raw import build_response
 
+
 def _get_kwargs(
     handoff_id: str,
     *,
