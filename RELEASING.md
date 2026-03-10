@@ -1,55 +1,41 @@
-# Releasing sentinos-sdk-core
+# Releasing
 
-This package is published to PyPI as `sentinos-sdk-core`.
+`sentinos-sdk-core` should be published before the higher-level `sentinos` package since `sentinos` depends on it.
 
-Release order when paired with the wrapper SDK:
+## One-time setup
 
-1. `sentinos-sdk-core`
-2. `sentinos`
+1. Create a PyPI project token with scope limited to `sentinos-sdk-core`.
+2. Export it as an environment variable:
 
-## Publishing model
+```bash
+export TWINE_USERNAME="__token__"
+export TWINE_PASSWORD="pypi-<your-token>"
+```
 
-This repo uses GitHub Actions + PyPI Trusted Publishing (OIDC).
-
-- Workflow: `.github/workflows/publish.yml`
-- Trigger: push tag `v*` (for example `v0.1.1`)
-- No long-lived PyPI API token is required.
-
-## Preflight
+## Build + validate
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -U build twine ruff
-python -m pip install -e .
+pip install -U build twine ruff
+
 python -m ruff check sentinos_core
 rm -rf dist
 python -m build
 python -m twine check dist/*
 ```
 
-## Release
+## Publish
 
-1. Bump `version` in `pyproject.toml`.
-2. Commit and push to `main`.
-3. Create and push tag:
+TestPyPI first:
 
 ```bash
-git tag -a vX.Y.Z -m "Release vX.Y.Z"
-git push origin vX.Y.Z
+python -m twine upload --repository testpypi dist/*
 ```
 
-4. Verify GitHub workflow success.
-5. Verify package on PyPI:
-
-```bash
-python -m pip install -U sentinos-sdk-core
-```
-
-## Optional fallback (manual upload)
-
-Use only if GitHub Actions is unavailable:
+Then PyPI:
 
 ```bash
 python -m twine upload dist/*
 ```
+

@@ -1,13 +1,14 @@
-# sentinos-sdk-core (Python)
+# `sentinos-sdk-core` (Python)
 
-[![PyPI](https://img.shields.io/pypi/v/sentinos-sdk-core.svg?cacheSeconds=300)](https://pypi.org/project/sentinos-sdk-core/)
-[![Python](https://img.shields.io/pypi/pyversions/sentinos-sdk-core.svg)](https://pypi.org/project/sentinos-sdk-core/)
-[![CI](https://github.com/SentinosHQ/sentinos-sdk-core-python/actions/workflows/ci.yml/badge.svg)](https://github.com/SentinosHQ/sentinos-sdk-core-python/actions/workflows/ci.yml)
-[![License](https://img.shields.io/pypi/l/sentinos-sdk-core.svg)](LICENSE)
+<p>
+  <img src="assets/sentinos-mark.png" alt="Sentinos" width="72" />
+</p>
 
-`sentinos-sdk-core` is the low-level generated Python client for the Sentinos API.
+![Sentinos](assets/og-default.png)
 
-Most users should install the higher-level SDK:
+`sentinos-sdk-core` is the low-level, generated (OpenAPI) Python client for the Sentinos API.
+
+Most users should install the higher-level wrapper SDK instead:
 
 ```bash
 pip install sentinos
@@ -21,6 +22,8 @@ pip install sentinos-sdk-core
 
 ## Usage
 
+Create a client:
+
 ```python
 import os
 
@@ -28,7 +31,7 @@ from sentinos_core import AuthenticatedClient
 from sentinos_core.api.default import kernel_get_runtime_metrics
 
 client = AuthenticatedClient(
-    base_url="https://<your-sentinos-api-host>",
+    base_url="https://api.sentinos.ai",
     token=os.environ["SENTINOS_ACCESS_TOKEN"],
 )
 
@@ -36,7 +39,7 @@ metrics = kernel_get_runtime_metrics.sync(client=client)
 print(metrics)
 ```
 
-Async variant:
+Async:
 
 ```python
 import os
@@ -45,7 +48,7 @@ from sentinos_core import AuthenticatedClient
 from sentinos_core.api.default import kernel_get_runtime_metrics
 
 client = AuthenticatedClient(
-    base_url="https://<your-sentinos-api-host>",
+    base_url="https://api.sentinos.ai",
     token=os.environ["SENTINOS_ACCESS_TOKEN"],
 )
 
@@ -56,24 +59,10 @@ async def main() -> None:
 
 ## Notes
 
-- Endpoint modules expose `sync`, `sync_detailed`, `asyncio`, and `asyncio_detailed`.
-- Generated models are under `sentinos_core.models.*`.
+- Endpoints are grouped under `sentinos_core.api.default.*` (and other tag modules when tags are present).
+- Each endpoint module provides `sync`, `sync_detailed`, `asyncio`, and `asyncio_detailed`.
+- Models are under `sentinos_core.models.*`.
 
-## Development
+## Building / publishing
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -U build twine ruff
-python -m pip install -e .
-python -m ruff check sentinos_core
-python -m build
-python -m twine check dist/*
-```
-
-## Resources
-
-- Documentation: [https://docs.sentinoshq.com/sdk/](https://docs.sentinoshq.com/sdk/)
-- Repository: [https://github.com/SentinosHQ/sentinos-sdk-core-python](https://github.com/SentinosHQ/sentinos-sdk-core-python)
-- Issues: [https://github.com/SentinosHQ/sentinos-sdk-core-python/issues](https://github.com/SentinosHQ/sentinos-sdk-core-python/issues)
-- Release guide: `RELEASING.md`
+See `RELEASING.md`.
