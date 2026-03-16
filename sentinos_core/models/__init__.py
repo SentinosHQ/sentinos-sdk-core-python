@@ -196,6 +196,9 @@ from .decision_trace_data_class import DecisionTraceDataClass
 from .decision_trace_intent import DecisionTraceIntent
 from .decision_trace_organizational_context import DecisionTraceOrganizationalContext
 from .decision_trace_outcome import DecisionTraceOutcome
+from .decision_trace_policy_check import DecisionTracePolicyCheck
+from .decision_trace_policy_check_category import DecisionTracePolicyCheckCategory
+from .decision_trace_policy_check_status import DecisionTracePolicyCheckStatus
 from .decision_trace_policy_evaluation import DecisionTracePolicyEvaluation
 from .decision_trace_policy_evaluation_decision import DecisionTracePolicyEvaluationDecision
 from .decision_trace_policy_evaluation_evidence_item import DecisionTracePolicyEvaluationEvidenceItem
@@ -417,6 +420,7 @@ from .trace_privacy_redaction_event import TracePrivacyRedactionEvent
 from .trace_privacy_scan_request import TracePrivacyScanRequest
 from .trace_privacy_scan_result import TracePrivacyScanResult
 from .trace_replay_body import TraceReplayBody
+from .trace_replay_comparison import TraceReplayComparison
 from .trace_replay_decision import TraceReplayDecision
 from .trace_replay_decision_explain_plan import TraceReplayDecisionExplainPlan
 from .trace_replay_response import TraceReplayResponse
@@ -662,6 +666,9 @@ __all__ = (
     "DecisionTraceOrganizationalContext",
     "DecisionTraceOutcome",
     "DecisionTracePolicyEvaluation",
+    "DecisionTracePolicyCheck",
+    "DecisionTracePolicyCheckCategory",
+    "DecisionTracePolicyCheckStatus",
     "DecisionTracePolicyEvaluationDecision",
     "DecisionTracePolicyEvaluationEvidenceItem",
     "DecisionTracePolicyEvaluationExplainPlan",
@@ -884,6 +891,7 @@ __all__ = (
     "TraceReplayBody",
     "TraceReplayDecision",
     "TraceReplayDecisionExplainPlan",
+    "TraceReplayComparison",
     "TraceReplayResponse",
     "TraceRetentionEnforceBody",
     "TraceRetentionEnforcementResult",

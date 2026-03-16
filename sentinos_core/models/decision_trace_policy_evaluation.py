@@ -9,6 +9,7 @@ from ..models.decision_trace_policy_evaluation_decision import DecisionTracePoli
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.decision_trace_policy_check import DecisionTracePolicyCheck
     from ..models.decision_trace_policy_evaluation_evidence_item import DecisionTracePolicyEvaluationEvidenceItem
     from ..models.decision_trace_policy_evaluation_explain_plan import DecisionTracePolicyEvaluationExplainPlan
 
@@ -26,6 +27,7 @@ class DecisionTracePolicyEvaluation:
         reason (str | Unset):
         evidence (list[DecisionTracePolicyEvaluationEvidenceItem] | Unset):
         explain_plan (DecisionTracePolicyEvaluationExplainPlan | Unset):
+        checks (list[DecisionTracePolicyCheck] | Unset):
     """
 
     policy_id: str
@@ -34,6 +36,7 @@ class DecisionTracePolicyEvaluation:
     reason: str | Unset = UNSET
     evidence: list[DecisionTracePolicyEvaluationEvidenceItem] | Unset = UNSET
     explain_plan: DecisionTracePolicyEvaluationExplainPlan | Unset = UNSET
+    checks: list[DecisionTracePolicyCheck] | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         policy_id = self.policy_id
@@ -55,6 +58,13 @@ class DecisionTracePolicyEvaluation:
         if not isinstance(self.explain_plan, Unset):
             explain_plan = self.explain_plan.to_dict()
 
+        checks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.checks, Unset):
+            checks = []
+            for checks_item_data in self.checks:
+                checks_item = checks_item_data.to_dict()
+                checks.append(checks_item)
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -71,11 +81,14 @@ class DecisionTracePolicyEvaluation:
             field_dict["evidence"] = evidence
         if explain_plan is not UNSET:
             field_dict["explain_plan"] = explain_plan
+        if checks is not UNSET:
+            field_dict["checks"] = checks
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.decision_trace_policy_check import DecisionTracePolicyCheck
         from ..models.decision_trace_policy_evaluation_evidence_item import DecisionTracePolicyEvaluationEvidenceItem
         from ..models.decision_trace_policy_evaluation_explain_plan import DecisionTracePolicyEvaluationExplainPlan
 
@@ -104,6 +117,14 @@ class DecisionTracePolicyEvaluation:
         else:
             explain_plan = DecisionTracePolicyEvaluationExplainPlan.from_dict(_explain_plan)
 
+        _checks = d.pop("checks", UNSET)
+        checks: list[DecisionTracePolicyCheck] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = DecisionTracePolicyCheck.from_dict(checks_item_data)
+                checks.append(checks_item)
+
         decision_trace_policy_evaluation = cls(
             policy_id=policy_id,
             decision=decision,
@@ -111,6 +132,7 @@ class DecisionTracePolicyEvaluation:
             reason=reason,
             evidence=evidence,
             explain_plan=explain_plan,
+            checks=checks,
         )
 
         return decision_trace_policy_evaluation

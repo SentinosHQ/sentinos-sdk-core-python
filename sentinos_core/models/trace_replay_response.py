@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.trace_ledger_verification import TraceLedgerVerification
+    from ..models.trace_replay_comparison import TraceReplayComparison
     from ..models.trace_replay_decision import TraceReplayDecision
 
 
@@ -30,6 +31,7 @@ class TraceReplayResponse:
         original (TraceReplayDecision | Unset):
         replay (TraceReplayDecision | Unset):
         ledger_verification (TraceLedgerVerification | Unset):
+        comparison (TraceReplayComparison | Unset):
     """
 
     trace_id: UUID
@@ -40,6 +42,7 @@ class TraceReplayResponse:
     original: TraceReplayDecision | Unset = UNSET
     replay: TraceReplayDecision | Unset = UNSET
     ledger_verification: TraceLedgerVerification | Unset = UNSET
+    comparison: TraceReplayComparison | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         trace_id = str(self.trace_id)
@@ -64,6 +67,10 @@ class TraceReplayResponse:
         if not isinstance(self.ledger_verification, Unset):
             ledger_verification = self.ledger_verification.to_dict()
 
+        comparison: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.comparison, Unset):
+            comparison = self.comparison.to_dict()
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -81,12 +88,15 @@ class TraceReplayResponse:
             field_dict["replay"] = replay
         if ledger_verification is not UNSET:
             field_dict["ledger_verification"] = ledger_verification
+        if comparison is not UNSET:
+            field_dict["comparison"] = comparison
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.trace_ledger_verification import TraceLedgerVerification
+        from ..models.trace_replay_comparison import TraceReplayComparison
         from ..models.trace_replay_decision import TraceReplayDecision
 
         d = dict(src_dict)
@@ -121,6 +131,13 @@ class TraceReplayResponse:
         else:
             ledger_verification = TraceLedgerVerification.from_dict(_ledger_verification)
 
+        _comparison = d.pop("comparison", UNSET)
+        comparison: TraceReplayComparison | Unset
+        if isinstance(_comparison, Unset):
+            comparison = UNSET
+        else:
+            comparison = TraceReplayComparison.from_dict(_comparison)
+
         trace_replay_response = cls(
             trace_id=trace_id,
             tenant_id=tenant_id,
@@ -130,6 +147,7 @@ class TraceReplayResponse:
             original=original,
             replay=replay,
             ledger_verification=ledger_verification,
+            comparison=comparison,
         )
 
         return trace_replay_response

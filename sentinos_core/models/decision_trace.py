@@ -48,6 +48,8 @@ class DecisionTrace:
         privacy (DecisionTracePrivacy | Unset):
         reasoning (DecisionTraceReasoning | Unset):
         organizational_context (DecisionTraceOrganizationalContext | Unset):
+        cost_breakdown (dict[str, Any] | Unset):
+        cost_events (list[dict[str, Any]] | Unset):
     """
 
     schema_version: Literal["decision-trace.v1"]
@@ -68,6 +70,8 @@ class DecisionTrace:
     privacy: DecisionTracePrivacy | Unset = UNSET
     reasoning: DecisionTraceReasoning | Unset = UNSET
     organizational_context: DecisionTraceOrganizationalContext | Unset = UNSET
+    cost_breakdown: dict[str, Any] | Unset = UNSET
+    cost_events: list[dict[str, Any]] | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         schema_version = self.schema_version
@@ -130,6 +134,8 @@ class DecisionTrace:
         organizational_context: dict[str, Any] | Unset = UNSET
         if not isinstance(self.organizational_context, Unset):
             organizational_context = self.organizational_context.to_dict()
+        cost_breakdown = self.cost_breakdown
+        cost_events = self.cost_events
 
         field_dict: dict[str, Any] = {}
 
@@ -167,6 +173,10 @@ class DecisionTrace:
             field_dict["reasoning"] = reasoning
         if organizational_context is not UNSET:
             field_dict["organizational_context"] = organizational_context
+        if cost_breakdown is not UNSET:
+            field_dict["cost_breakdown"] = cost_breakdown
+        if cost_events is not UNSET:
+            field_dict["cost_events"] = cost_events
 
         return field_dict
 
@@ -275,6 +285,9 @@ class DecisionTrace:
         else:
             organizational_context = DecisionTraceOrganizationalContext.from_dict(_organizational_context)
 
+        cost_breakdown = cast(dict[str, Any], d.pop("cost_breakdown", UNSET))
+        cost_events = cast(list[dict[str, Any]], d.pop("cost_events", UNSET))
+
         decision_trace = cls(
             schema_version=schema_version,
             trace_id=trace_id,
@@ -294,6 +307,8 @@ class DecisionTrace:
             privacy=privacy,
             reasoning=reasoning,
             organizational_context=organizational_context,
+            cost_breakdown=cost_breakdown,
+            cost_events=cost_events,
         )
 
         return decision_trace
