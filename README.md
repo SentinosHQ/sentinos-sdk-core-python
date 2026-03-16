@@ -1,9 +1,5 @@
 # `sentinos-sdk-core` (Python)
 
-<p>
-  <img src="assets/sentinos-mark.png" alt="Sentinos" width="72" />
-</p>
-
 ![Sentinos](assets/og-default.png)
 
 `sentinos-sdk-core` is the low-level, generated (OpenAPI) Python client for the Sentinos API.
@@ -62,7 +58,3 @@ async def main() -> None:
 - Endpoints are grouped under `sentinos_core.api.default.*` (and other tag modules when tags are present).
 - Each endpoint module provides `sync`, `sync_detailed`, `asyncio`, and `asyncio_detailed`.
 - Models are under `sentinos_core.models.*`.
-
-## Building / publishing
-
-See `RELEASING.md`.
