@@ -2,16 +2,13 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
-
-if TYPE_CHECKING:
-    from ..models.escalation_record_evidence import EscalationRecordEvidence
 
 
 T = TypeVar("T", bound="EscalationRecord")
@@ -31,7 +28,7 @@ class EscalationRecord:
         policy_id (str | Unset):
         policy_version (str | Unset):
         reason (str | Unset):
-        evidence (EscalationRecordEvidence | Unset):
+        evidence (Any | Unset):
         resolved_at (datetime.datetime | Unset):
     """
 
@@ -45,7 +42,7 @@ class EscalationRecord:
     policy_id: str | Unset = UNSET
     policy_version: str | Unset = UNSET
     reason: str | Unset = UNSET
-    evidence: EscalationRecordEvidence | Unset = UNSET
+    evidence: Any | Unset = UNSET
     resolved_at: datetime.datetime | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -69,9 +66,9 @@ class EscalationRecord:
 
         reason = self.reason
 
-        evidence: dict[str, Any] | Unset = UNSET
+        evidence: Any | Unset = UNSET
         if not isinstance(self.evidence, Unset):
-            evidence = self.evidence.to_dict()
+            evidence = self.evidence
 
         resolved_at: str | Unset = UNSET
         if not isinstance(self.resolved_at, Unset):
@@ -107,8 +104,6 @@ class EscalationRecord:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.escalation_record_evidence import EscalationRecordEvidence
-
         d = dict(src_dict)
         escalation_id = UUID(d.pop("escalation_id"))
 
@@ -131,11 +126,11 @@ class EscalationRecord:
         reason = d.pop("reason", UNSET)
 
         _evidence = d.pop("evidence", UNSET)
-        evidence: EscalationRecordEvidence | Unset
+        evidence: Any | Unset
         if isinstance(_evidence, Unset):
             evidence = UNSET
         else:
-            evidence = EscalationRecordEvidence.from_dict(_evidence)
+            evidence = _evidence
 
         _resolved_at = d.pop("resolved_at", UNSET)
         resolved_at: datetime.datetime | Unset
