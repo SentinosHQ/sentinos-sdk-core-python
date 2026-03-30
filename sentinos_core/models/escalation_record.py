@@ -10,7 +10,6 @@ from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
-
 T = TypeVar("T", bound="EscalationRecord")
 
 
