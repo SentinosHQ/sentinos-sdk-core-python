@@ -46,6 +46,7 @@ class DecisionTraceSchema:
         provenance (list[DecisionTraceSchemaProvenanceItem] | Unset):
         signatures (DecisionTraceSchemaSignatures | Unset):
         privacy (DecisionTraceSchemaPrivacy | Unset):
+        agent_rationale (dict[str, Any] | Unset):
         reasoning (DecisionTraceSchemaReasoning | Unset):
         organizational_context (DecisionTraceSchemaOrganizationalContext | Unset):
     """
@@ -66,6 +67,7 @@ class DecisionTraceSchema:
     provenance: list[DecisionTraceSchemaProvenanceItem] | Unset = UNSET
     signatures: DecisionTraceSchemaSignatures | Unset = UNSET
     privacy: DecisionTraceSchemaPrivacy | Unset = UNSET
+    agent_rationale: dict[str, Any] | Unset = UNSET
     reasoning: DecisionTraceSchemaReasoning | Unset = UNSET
     organizational_context: DecisionTraceSchemaOrganizationalContext | Unset = UNSET
 
@@ -122,6 +124,7 @@ class DecisionTraceSchema:
         privacy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.privacy, Unset):
             privacy = self.privacy.to_dict()
+        agent_rationale = self.agent_rationale
 
         reasoning: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reasoning, Unset):
@@ -163,6 +166,8 @@ class DecisionTraceSchema:
             field_dict["signatures"] = signatures
         if privacy is not UNSET:
             field_dict["privacy"] = privacy
+        if agent_rationale is not UNSET:
+            field_dict["agent_rationale"] = agent_rationale
         if reasoning is not UNSET:
             field_dict["reasoning"] = reasoning
         if organizational_context is not UNSET:
@@ -261,6 +266,8 @@ class DecisionTraceSchema:
         else:
             privacy = DecisionTraceSchemaPrivacy.from_dict(_privacy)
 
+        agent_rationale = cast(dict[str, Any], d.pop("agent_rationale", UNSET))
+
         _reasoning = d.pop("reasoning", UNSET)
         reasoning: DecisionTraceSchemaReasoning | Unset
         if isinstance(_reasoning, Unset):
@@ -292,6 +299,7 @@ class DecisionTraceSchema:
             provenance=provenance,
             signatures=signatures,
             privacy=privacy,
+            agent_rationale=agent_rationale,
             reasoning=reasoning,
             organizational_context=organizational_context,
         )

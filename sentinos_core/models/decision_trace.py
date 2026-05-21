@@ -46,6 +46,7 @@ class DecisionTrace:
         provenance (list[DecisionTraceProvenanceItem] | Unset):
         signatures (DecisionTraceSignatures | Unset):
         privacy (DecisionTracePrivacy | Unset):
+        agent_rationale (dict[str, Any] | Unset):
         reasoning (DecisionTraceReasoning | Unset):
         organizational_context (DecisionTraceOrganizationalContext | Unset):
         cost_breakdown (dict[str, Any] | Unset):
@@ -68,6 +69,7 @@ class DecisionTrace:
     provenance: list[DecisionTraceProvenanceItem] | Unset = UNSET
     signatures: DecisionTraceSignatures | Unset = UNSET
     privacy: DecisionTracePrivacy | Unset = UNSET
+    agent_rationale: dict[str, Any] | Unset = UNSET
     reasoning: DecisionTraceReasoning | Unset = UNSET
     organizational_context: DecisionTraceOrganizationalContext | Unset = UNSET
     cost_breakdown: dict[str, Any] | Unset = UNSET
@@ -126,6 +128,7 @@ class DecisionTrace:
         privacy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.privacy, Unset):
             privacy = self.privacy.to_dict()
+        agent_rationale = self.agent_rationale
 
         reasoning: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reasoning, Unset):
@@ -169,6 +172,8 @@ class DecisionTrace:
             field_dict["signatures"] = signatures
         if privacy is not UNSET:
             field_dict["privacy"] = privacy
+        if agent_rationale is not UNSET:
+            field_dict["agent_rationale"] = agent_rationale
         if reasoning is not UNSET:
             field_dict["reasoning"] = reasoning
         if organizational_context is not UNSET:
@@ -271,6 +276,8 @@ class DecisionTrace:
         else:
             privacy = DecisionTracePrivacy.from_dict(_privacy)
 
+        agent_rationale = cast(dict[str, Any], d.pop("agent_rationale", UNSET))
+
         _reasoning = d.pop("reasoning", UNSET)
         reasoning: DecisionTraceReasoning | Unset
         if isinstance(_reasoning, Unset):
@@ -305,6 +312,7 @@ class DecisionTrace:
             provenance=provenance,
             signatures=signatures,
             privacy=privacy,
+            agent_rationale=agent_rationale,
             reasoning=reasoning,
             organizational_context=organizational_context,
             cost_breakdown=cost_breakdown,
